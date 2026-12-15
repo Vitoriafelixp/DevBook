@@ -6,7 +6,6 @@ import (
 	"api/src/repositorios"
 	"api/src/respostas"
 	"encoding/json"
-	"fmt"
 	"io"
 	"net/http"
 	"strconv"
@@ -96,7 +95,8 @@ func CriarUsuario(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	w.Write(fmt.Appendf(nil, "Id inserido: %d", usuarioID))
+	usuario.ID = usuarioID
+	respostas.JSON(w, http.StatusCreated, usuario)
 }
 
 func AtualizarUsuario(w http.ResponseWriter, r *http.Request) {

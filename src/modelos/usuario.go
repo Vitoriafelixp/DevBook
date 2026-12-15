@@ -24,7 +24,7 @@ func (u *Usuario) Preparar(etapa string) error {
 	}
 
 	if erro := u.formatar(etapa); erro != nil {
-	return nil
+		return erro
 	}
 
 	return nil
