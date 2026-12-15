@@ -7,37 +7,37 @@ import (
 
 var rotasUsuarios = []Rota{
 	{
-		URI:    "/usuarios",
-		Metodo: http.MethodGet,
-		Funcao: controllers.BuscarUsuarios,
+		URI:                "/usuarios",
+		Metodo:             http.MethodGet,
+		Funcao:             controllers.BuscarUsuarios,
 		RequerAutenticacao: true,
 	},
-	
+
 	{
-		URI:    "/usuarios/{usuarioId}",
-		Metodo: http.MethodGet,
-		Funcao: controllers.BuscarUsuario,
+		URI:                "/usuarios/{usuarioId}",
+		Metodo:             http.MethodGet,
+		Funcao:             controllers.BuscarUsuario,
 		RequerAutenticacao: false,
 	},
 
 	{
-		URI:    "/usuarios",
-		Metodo: http.MethodPost,
-		Funcao: controllers.CriarUsuario,
+		URI:                "/usuarios",
+		Metodo:             http.MethodPost,
+		Funcao:             controllers.CriarUsuario,
 		RequerAutenticacao: false,
 	},
-	
+
 	{
-		URI:    "/usuarios/{usuarioId}",
-		Metodo: http.MethodPut,
-		Funcao: controllers.AtualizarUsuario,
+		URI:                "/usuarios/{usuarioId}",
+		Metodo:             http.MethodPut,
+		Funcao:             controllers.AtualizarUsuario,
 		RequerAutenticacao: false,
 	},
-	
+
 	{
-		URI:    "/usuarios/{usuarioId}",
-		Metodo: http.MethodDelete,
-		Funcao: controllers.DeletarUsuario,
+		URI:                "/usuarios/{usuarioId}",
+		Metodo:             http.MethodDelete,
+		Funcao:             controllers.DeletarUsuario,
 		RequerAutenticacao: false,
 	},
 }

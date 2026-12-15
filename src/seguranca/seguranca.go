@@ -1,14 +1,13 @@
- package seguranca
+package seguranca
 
- import "golang.org/x/crypto/bcrypt"
+import "golang.org/x/crypto/bcrypt"
 
- //Hash gera um hash a partir de uma senha
+//Hash gera um hash a partir de uma senha
 func Hash(senha string) ([]byte, error) {
- 	return bcrypt.GenerateFromPassword([]byte(senha), bcrypt.MinCost)
- }
+	return bcrypt.GenerateFromPassword([]byte(senha), bcrypt.MinCost)
+}
 
- //VerificarSenha compara uma senha com um hash
+//VerificarSenha compara uma senha com um hash
 func VerificarSenha(senhaComHash string, senhaString string) error {
- 	return bcrypt.CompareHashAndPassword([]byte(senhaComHash), []byte(senhaString))
- }
-
+	return bcrypt.CompareHashAndPassword([]byte(senhaComHash), []byte(senhaString))
+}

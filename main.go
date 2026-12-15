@@ -7,7 +7,7 @@ import (
 	"log"
 	"net/http"
 )
- 
+
 func main() {
 	config.Carregar()
 

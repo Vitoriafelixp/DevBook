@@ -1,11 +1,11 @@
 package modelos
 
 import (
+	"api/src/seguranca"
 	"errors"
+	"github.com/badoux/checkmail"
 	"strings"
 	"time"
-	"github.com/badoux/checkmail"
-	"api/src/seguranca"
 )
 
 //Usuario representa um usuario usando a rede social
@@ -36,7 +36,7 @@ func (u *Usuario) validar(etapa string) error {
 	}
 
 	if u.Nick == "" {
-	return errors.New("O nick é obrigatório e não pode estar em branco")
+		return errors.New("O nick é obrigatório e não pode estar em branco")
 	}
 
 	if u.Email == "" {
@@ -54,8 +54,7 @@ func (u *Usuario) validar(etapa string) error {
 	return nil
 }
 
-
-func (u *Usuario) formatar(etapa string) error{
+func (u *Usuario) formatar(etapa string) error {
 	u.Nome = strings.TrimSpace(u.Nome)
 	u.Nick = strings.TrimSpace(u.Nick)
 	u.Email = strings.TrimSpace(u.Email)

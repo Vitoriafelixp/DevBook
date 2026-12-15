@@ -2,14 +2,14 @@ package controllers
 
 import (
 	"api/src/autenticacao"
+	"api/src/banco"
+	"api/src/modelos"
+	"api/src/repositorios"
+	"api/src/respostas"
+	"api/src/seguranca"
+	"encoding/json"
 	"io"
 	"net/http"
-	"encoding/json"
-	"api/src/modelos"
-	"api/src/respostas"
-	"api/src/banco"
-	"api/src/repositorios"
-	"api/src/seguranca"
 )
 
 func Login(w http.ResponseWriter, r *http.Request) {
@@ -33,7 +33,6 @@ func Login(w http.ResponseWriter, r *http.Request) {
 
 	defer db.Close()
 
-	
 	repositorio := repositorios.NovoRrepositorioDeUsuarios(db)
 	usuarioSalvoNoBanco, erro := repositorio.BuscarPorEmail(usuario.Email)
 	if erro != nil {

@@ -8,7 +8,7 @@ import (
 )
 
 //Conectar inicia a conexão com o banco de dados
-func Conectar() (*sql.DB, error){
+func Conectar() (*sql.DB, error) {
 	db, erro := sql.Open("mysql", config.StringConexaoBanco)
 	if erro != nil {
 		return nil, erro

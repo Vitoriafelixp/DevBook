@@ -1,19 +1,19 @@
 package middlewares
 
 import (
+	"api/src/autenticacao"
 	"fmt"
 	"net/http"
-	"api/src/autenticacao"
 )
 
-func Logger (proximaFuncao http.HandlerFunc) http.HandlerFunc {
+func Logger(proximaFuncao http.HandlerFunc) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
-		fmt.Printf("\n %s %s %s",r.Method, r.RequestURI, r.Host)
+		fmt.Printf("\n %s %s %s", r.Method, r.RequestURI, r.Host)
 		proximaFuncao.ServeHTTP(w, r)
 	}
 }
 
-func Autenticar (proximaFuncao http.HandlerFunc) http.HandlerFunc {
+func Autenticar(proximaFuncao http.HandlerFunc) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		if erro := autenticacao.ValidarToken(r); erro != nil {
 			http.Error(w, "Erro ao autenticar usuário", http.StatusUnauthorized)
@@ -21,4 +21,4 @@ func Autenticar (proximaFuncao http.HandlerFunc) http.HandlerFunc {
 		}
 		proximaFuncao(w, r)
 	}
-	}
+}

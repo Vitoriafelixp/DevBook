@@ -17,7 +17,7 @@ func NovoRrepositorioDeUsuarios(db *sql.DB) *Usuarios {
 
 // Criar insere um usuario no banco de dados
 func (repositorio Usuarios) Criar(usuario modelos.Usuario) (uint64, error) {
-	statement, erro := repositorio.db.Prepare("insert into usuarios (nome, nick, email, senha) values (?, ?, ?, ?)",)
+	statement, erro := repositorio.db.Prepare("insert into usuarios (nome, nick, email, senha) values (?, ?, ?, ?)")
 	if erro != nil {
 		return 0, erro
 	}
@@ -38,12 +38,12 @@ func (repositorio Usuarios) Criar(usuario modelos.Usuario) (uint64, error) {
 
 // Buscar traz todos os usuarios que atendem um filtro de nome ou nick
 func (repositorio Usuarios) Buscar(nomeOuNick string) ([]modelos.Usuario, error) {
-	// %% = % | %s = valor 
+	// %% = % | %s = valor
 	// %%%s%% = %valor%
-	nomeOuNick = fmt.Sprintf("%%%s%%", nomeOuNick) 
+	nomeOuNick = fmt.Sprintf("%%%s%%", nomeOuNick)
 
 	linhas, erro := repositorio.db.Query(
-		"select id, nome, nick, email, criadoEm from usuarios where nome LIKE ? or nick LIKE ? ", nomeOuNick, nomeOuNick,)
+		"select id, nome, nick, email, criadoEm from usuarios where nome LIKE ? or nick LIKE ? ", nomeOuNick, nomeOuNick)
 
 	if erro != nil {
 		return nil, erro
@@ -68,14 +68,14 @@ func (repositorio Usuarios) Buscar(nomeOuNick string) ([]modelos.Usuario, error)
 
 		usuarios = append(usuarios, usuario)
 	}
-	
+
 	return usuarios, nil
 }
 
 //BuscarPorID traz um usuario do banco de dados pelo seu ID
 func (repositorio Usuarios) BuscarPorID(ID uint64) (modelos.Usuario, error) {
 	linhas, erro := repositorio.db.Query(
-		"select id, nome, nick, email, criadoEm from usuarios where id = ?", ID,)
+		"select id, nome, nick, email, criadoEm from usuarios where id = ?", ID)
 	if erro != nil {
 		return modelos.Usuario{}, erro
 	}
@@ -85,8 +85,8 @@ func (repositorio Usuarios) BuscarPorID(ID uint64) (modelos.Usuario, error) {
 	var usuario modelos.Usuario
 
 	if !linhas.Next() {
-        return modelos.Usuario{}, errors.New("usuário não encontrado")
-    }
+		return modelos.Usuario{}, errors.New("usuário não encontrado")
+	}
 
 	if erro = linhas.Scan(
 		&usuario.ID,
@@ -97,14 +97,14 @@ func (repositorio Usuarios) BuscarPorID(ID uint64) (modelos.Usuario, error) {
 	); erro != nil {
 		return modelos.Usuario{}, erro
 	}
-	
+
 	return usuario, nil
 }
 
 //Atualizar altera as informações de um usuario no banco de dados
 func (repositorio Usuarios) Atualizar(ID uint64, usuario modelos.Usuario) error {
 	statement, erro := repositorio.db.Prepare(
-		"update usuarios set nome = ?, nick = ?, email = ? where id = ?",)
+		"update usuarios set nome = ?, nick = ?, email = ? where id = ?")
 	if erro != nil {
 		return erro
 	}
@@ -119,8 +119,8 @@ func (repositorio Usuarios) Atualizar(ID uint64, usuario modelos.Usuario) error 
 }
 
 //Deletar exclui um usuario do banco de dados
-func (repositorio Usuarios) Deletar(ID uint64) error {	
-	statement, erro := repositorio.db.Prepare("delete from usuarios where id = ?",)
+func (repositorio Usuarios) Deletar(ID uint64) error {
+	statement, erro := repositorio.db.Prepare("delete from usuarios where id = ?")
 	if erro != nil {
 		return erro
 	}
@@ -133,9 +133,9 @@ func (repositorio Usuarios) Deletar(ID uint64) error {
 	return nil
 }
 
-func (repositorio Usuarios) BuscarPorEmail(email string) (modelos.Usuario, error){
+func (repositorio Usuarios) BuscarPorEmail(email string) (modelos.Usuario, error) {
 	linhas, erro := repositorio.db.Query(
-		"select id, senha from usuarios where email = ?", email,)
+		"select id, senha from usuarios where email = ?", email)
 	if erro != nil {
 		return modelos.Usuario{}, erro
 	}
@@ -144,10 +144,10 @@ func (repositorio Usuarios) BuscarPorEmail(email string) (modelos.Usuario, error
 
 	var usuario modelos.Usuario
 
-	if linhas.Next(){
+	if linhas.Next() {
 		if erro = linhas.Scan(
-		&usuario.ID,
-		&usuario.Senha,
+			&usuario.ID,
+			&usuario.Senha,
 		); erro != nil {
 			return modelos.Usuario{}, erro
 		}

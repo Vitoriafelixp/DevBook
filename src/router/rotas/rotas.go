@@ -1,9 +1,9 @@
 package rotas
 
 import (
-	"net/http"
-	"github.com/gorilla/mux"
 	"api/src/middlewares"
+	"github.com/gorilla/mux"
+	"net/http"
 )
 
 type Rota struct {
@@ -23,7 +23,7 @@ func Configurar(r *mux.Router) *mux.Router {
 		} else {
 			r.HandleFunc(rota.URI, middlewares.Logger(rota.Funcao)).Methods(rota.Metodo)
 		}
-		
+
 	}
 
 	return r
